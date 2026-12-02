@@ -1,0 +1,2284 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="Flamengo TPS - Portal oficial do Clube de Regatas do Flamengo. Elenco, estatísticas, temporadas e conquistas.">
+
+    <title>Flamengo TPS | Clube de Regatas do Flamengo</title>
+
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<!-- ==========================================
+     TELA DE CARREGAMENTO
+========================================== -->
+
+<div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+        <img src="assets/flamengo.png" alt="Flamengo" class="loading-logo">
+        <div class="loading-spinner"></div>
+        <p>CARREGANDO FLAMENGO TPS</p>
+    </div>
+</div>
+
+
+<!-- ==========================================
+     ESTRUTURA PRINCIPAL
+========================================== -->
+
+<div class="app-container" id="app-container">
+
+    <!-- ======================================
+         MENU LATERAL DESKTOP
+    ======================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+
+            <img src="assets/flamengo.png" alt="Escudo Flamengo">
+
+            <div class="brand-info">
+                <h2>FLAMENGO</h2>
+                <span>TPS • CLUBE OFICIAL</span>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-divider"></div>
+
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">MENU PRINCIPAL</span>
+
+            <nav class="sidebar-navigation">
+
+                <button class="nav-item active"
+                    data-page="dashboard">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Painel Geral</span>
+
+                </button>
+
+
+                <button class="nav-item"
+                    data-page="squad">
+
+                    <i data-lucide="users"></i>
+                    <span>Nosso Elenco</span>
+
+                </button>
+
+
+                <button class="nav-item"
+                    data-page="statistics">
+
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Estatísticas</span>
+
+                </button>
+
+
+                <button class="nav-item"
+                    data-page="seasons">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Temporadas</span>
+
+                </button>
+
+
+                <button class="nav-item"
+                    data-page="trophies">
+
+                    <i data-lucide="trophy"></i>
+                    <span>Sala de Troféus</span>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-club-card">
+
+                <img src="assets/flamengo.png" alt="Flamengo">
+
+                <div>
+                    <strong>UMA VEZ FLAMENGO</strong>
+                    <span>Sempre Flamengo!</span>
+                </div>
+
+            </div>
+
+
+            <button class="admin-access-button"
+                id="admin-access-button">
+
+                <i data-lucide="shield-check"></i>
+                <span>Acesso administrativo</span>
+
+            </button>
+
+
+            <div class="sidebar-footer">
+                <span>FLAMENGO TPS</span>
+                <span>PORTAL OFICIAL</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ======================================
+         CONTEÚDO PRINCIPAL
+    ======================================= -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu-button"
+                    id="mobile-menu-button"
+                    aria-label="Abrir menu"
+                    aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+
+                <div class="topbar-page-info">
+                    <span class="topbar-subtitle">
+                        CLUBE DE REGATAS DO FLAMENGO
+                    </span>
+
+                    <h1 id="page-title">Painel Geral</h1>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="connection-status" id="connection-status">
+                    <span class="status-dot"></span>
+                    <span>Conectando...</span>
+                </div>
+
+
+                <div class="current-season-badge">
+
+                    <i data-lucide="calendar"></i>
+
+                    <div>
+                        <span>TEMPORADA</span>
+                        <strong id="header-season">--</strong>
+                    </div>
+
+                </div>
+
+
+                <button class="topbar-admin-button"
+                    id="topbar-admin-button"
+                    title="Acesso administrativo">
+
+                    <i data-lucide="user-round"></i>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ==================================
+             ÁREA DAS PÁGINAS
+        =================================== -->
+
+        <div class="page-container">
+
+
+            <!-- ==================================
+                 01. PAINEL GERAL
+            =================================== -->
+
+            <section class="page-section active"
+                id="page-dashboard"
+                data-page-content="dashboard">
+
+
+                <!-- HERO -->
+
+                <div class="dashboard-hero">
+
+                    <div class="hero-background"></div>
+
+                    <div class="hero-content">
+
+                        <div class="hero-club-identification">
+
+                            <img src="assets/flamengo.png"
+                                alt="Escudo Flamengo"
+                                class="hero-crest">
+
+                            <div>
+                                <span>CLUBE DE REGATAS DO</span>
+                                <h2>FLAMENGO</h2>
+                            </div>
+
+                        </div>
+
+
+                        <div class="hero-message">
+                            <span>🔴⚫ NOSSA HISTÓRIA, NOSSA PAIXÃO</span>
+
+                            <h1>
+                                Uma vez Flamengo,<br>
+                                sempre Flamengo!
+                            </h1>
+
+                            <p>
+                                Tradição, dedicação e orgulho de vestir
+                                o manto rubro-negro.
+                            </p>
+                        </div>
+
+
+                        <div class="hero-season">
+
+                            <span>TEMPORADA ATUAL</span>
+
+                            <strong id="hero-season">--</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PAINEL DO CLUBE -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-overline">VISÃO GERAL</span>
+                        <h2>📊 Painel do Clube</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="overview-grid">
+
+
+                    <!-- ELENCO -->
+
+                    <article class="overview-card">
+
+                        <div class="overview-card-header">
+
+                            <div class="overview-icon red">
+                                <i data-lucide="users"></i>
+                            </div>
+
+                            <span class="overview-label">
+                                JOGADORES NO CLUBE
+                            </span>
+
+                        </div>
+
+
+                        <div class="overview-main-value">
+                            <strong id="overview-total-players">0</strong>
+                            <span>jogadores</span>
+                        </div>
+
+
+                        <div class="overview-card-details">
+
+                            <div>
+                                <span>⚽ Profissional</span>
+                                <strong id="overview-professional">0</strong>
+                            </div>
+
+                            <div>
+                                <span>🌱 Base</span>
+                                <strong id="overview-youth">0</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- FINANCEIRO -->
+
+                    <article class="overview-card finance-card"
+                        id="finance-overview-card">
+
+                        <div class="overview-card-header">
+
+                            <div class="overview-icon green">
+                                <i data-lucide="wallet"></i>
+                            </div>
+
+                            <span class="overview-label">
+                                FINANCEIRO
+                            </span>
+
+                            <button class="icon-button admin-only"
+                                id="edit-finance-button"
+                                title="Gerenciar financeiro">
+
+                                <i data-lucide="pencil"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="overview-main-value">
+
+                            <strong id="overview-balance"
+                                class="finance-positive">
+                                € 0,00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="overview-card-details">
+
+                            <div>
+                                <span>📈 Entradas</span>
+                                <strong id="overview-income"
+                                    class="finance-positive">
+                                    € 0,00
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>📉 Saídas</span>
+                                <strong id="overview-expenses"
+                                    class="finance-negative">
+                                    € 0,00
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- CONQUISTAS -->
+
+                    <article class="overview-card">
+
+                        <div class="overview-card-header">
+
+                            <div class="overview-icon gold">
+                                <i data-lucide="trophy"></i>
+                            </div>
+
+                            <span class="overview-label">
+                                CONQUISTAS
+                            </span>
+
+                        </div>
+
+
+                        <div class="overview-main-value">
+
+                            <strong id="overview-trophies">0</strong>
+
+                            <span>títulos históricos</span>
+
+                        </div>
+
+
+                        <div class="overview-card-footer">
+                            🏆 Orgulho de ser rubro-negro
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- TEMPORADA -->
+
+                    <article class="overview-card">
+
+                        <div class="overview-card-header">
+
+                            <div class="overview-icon dark">
+                                <i data-lucide="calendar-days"></i>
+                            </div>
+
+                            <span class="overview-label">
+                                TEMPORADA EM ANDAMENTO
+                            </span>
+
+                        </div>
+
+
+                        <div class="overview-main-value">
+
+                            <strong id="overview-season">--</strong>
+
+                        </div>
+
+
+                        <div class="overview-card-footer">
+                            🔴⚫ Temporada atual do clube
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+
+
+                <!-- IDENTIDADE DO CLUBE -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-overline">INFORMAÇÕES OFICIAIS</span>
+                        <h2>🏟️ Identidade do Clube</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="club-identity-card">
+
+                    <div class="identity-header">
+
+                        <img src="assets/flamengo.png"
+                            alt="Escudo Flamengo">
+
+                        <div>
+                            <h3>Clube de Regatas do Flamengo</h3>
+                            <span>FLAMENGO TPS</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="identity-grid">
+
+                        <div class="identity-item">
+                            <span>👑 Presidenta</span>
+                            <strong>Koee_annaa</strong>
+                        </div>
+
+
+                        <div class="identity-item">
+                            <span>⚽ Modalidade</span>
+                            <strong>TPS Futebol de Rua</strong>
+                        </div>
+
+
+                        <div class="identity-item">
+                            <span>🌎 País</span>
+                            <strong>Brasil 🇧🇷</strong>
+                        </div>
+
+
+                        <div class="identity-item">
+                            <span>🛡️ Fundador</span>
+                            <strong>Dark</strong>
+                        </div>
+
+
+                        <div class="identity-item">
+                            <span>📅 Temporada</span>
+                            <strong id="identity-season">--</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ÚLTIMAS CONTRATAÇÕES -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-overline">MOVIMENTAÇÕES DO CLUBE</span>
+                        <h2>📝 Últimas Contratações</h2>
+                    </div>
+
+                    <span class="section-description">
+                        Novos jogadores do Flamengo
+                    </span>
+
+                </div>
+
+
+                <div class="signings-container"
+                    id="dashboard-signings">
+
+                    <div class="empty-state">
+
+                        <div class="empty-state-icon">⚽</div>
+
+                        <h3>Nenhuma contratação registrada</h3>
+
+                        <p>
+                            As novas contratações aparecerão
+                            automaticamente aqui.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+
+            <!-- ==================================
+                 02. NOSSO ELENCO
+            =================================== -->
+
+            <section class="page-section"
+                id="page-squad"
+                data-page-content="squad">
+
+
+                <div class="page-introduction">
+
+                    <div>
+                        <span class="section-overline">PLANTEL OFICIAL</span>
+
+                        <h2>👥 Nosso Elenco</h2>
+
+                        <p>
+                            Conheça os jogadores que representam
+                            o manto rubro-negro.
+                        </p>
+                    </div>
+
+
+                    <button class="primary-button admin-only"
+                        id="add-player-button">
+
+                        <i data-lucide="user-plus"></i>
+
+                        Adicionar jogador
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- RESUMO DO ELENCO -->
+
+                <div class="squad-summary-grid">
+
+                    <div class="summary-card">
+
+                        <span>👥 Total de jogadores</span>
+
+                        <strong id="squad-total">0</strong>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <span>⚽ Profissional</span>
+
+                        <strong id="squad-professional">0</strong>
+
+                    </div>
+
+
+                    <div class="summary-card">
+
+                        <span>🌱 Base</span>
+
+                        <strong id="squad-youth">0</strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FILTROS -->
+
+                <div class="squad-toolbar">
+
+                    <div class="search-box">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                            id="player-search"
+                            placeholder="Pesquisar jogador...">
+
+                    </div>
+
+
+                    <select id="player-category-filter">
+
+                        <option value="all">Todas as categorias</option>
+                        <option value="professional">Profissional</option>
+                        <option value="youth">Base</option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- GOLEIROS -->
+
+                <div class="position-section"
+                    data-position-group="goleiro">
+
+                    <div class="position-heading">
+
+                        <div>
+                            <span class="position-emoji">🧤</span>
+                            <h3>Goleiros</h3>
+                        </div>
+
+                        <span class="position-count"
+                            id="count-goleiro">0 jogadores</span>
+
+                    </div>
+
+
+                    <div class="players-grid"
+                        id="players-goleiro">
+
+                        <div class="empty-state compact">
+                            <p>Nenhum goleiro cadastrado.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ZAGUEIROS -->
+
+                <div class="position-section"
+                    data-position-group="zagueiro">
+
+                    <div class="position-heading">
+
+                        <div>
+                            <span class="position-emoji">🛡️</span>
+                            <h3>Zagueiros</h3>
+                        </div>
+
+                        <span class="position-count"
+                            id="count-zagueiro">0 jogadores</span>
+
+                    </div>
+
+
+                    <div class="players-grid"
+                        id="players-zagueiro">
+
+                        <div class="empty-state compact">
+                            <p>Nenhum zagueiro cadastrado.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ALAS -->
+
+                <div class="position-section"
+                    data-position-group="ala">
+
+                    <div class="position-heading">
+
+                        <div>
+                            <span class="position-emoji">🏃</span>
+                            <h3>Alas</h3>
+                        </div>
+
+                        <span class="position-count"
+                            id="count-ala">0 jogadores</span>
+
+                    </div>
+
+
+                    <div class="players-grid"
+                        id="players-ala">
+
+                        <div class="empty-state compact">
+                            <p>Nenhum ala cadastrado.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- MEIO DE CAMPO -->
+
+                <div class="position-section"
+                    data-position-group="meio">
+
+                    <div class="position-heading">
+
+                        <div>
+                            <span class="position-emoji">🎯</span>
+                            <h3>Meio de Campo</h3>
+                        </div>
+
+                        <span class="position-count"
+                            id="count-meio">0 jogadores</span>
+
+                    </div>
+
+
+                    <div class="players-grid"
+                        id="players-meio">
+
+                        <div class="empty-state compact">
+                            <p>Nenhum meio-campista cadastrado.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CENTROAVANTES -->
+
+                <div class="position-section"
+                    data-position-group="centroavante">
+
+                    <div class="position-heading">
+
+                        <div>
+                            <span class="position-emoji">⚽</span>
+                            <h3>Centroavantes / Pivôs</h3>
+                        </div>
+
+                        <span class="position-count"
+                            id="count-centroavante">0 jogadores</span>
+
+                    </div>
+
+
+                    <div class="players-grid"
+                        id="players-centroavante">
+
+                        <div class="empty-state compact">
+                            <p>Nenhum centroavante cadastrado.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+
+            <!-- ==================================
+                 03. ESTATÍSTICAS
+            =================================== -->
+
+            <section class="page-section"
+                id="page-statistics"
+                data-page-content="statistics">
+
+
+                <div class="page-introduction">
+
+                    <div>
+                        <span class="section-overline">DESEMPENHO DO CLUBE</span>
+
+                        <h2>📊 Estatísticas</h2>
+
+                        <p>
+                            Os números oficiais do Flamengo
+                            na temporada atual.
+                        </p>
+                    </div>
+
+                </div>
+
+
+
+                <!-- ESTATÍSTICAS COLETIVAS -->
+
+                <div class="section-heading">
+                    <h3>⚽ Desempenho coletivo</h3>
+                </div>
+
+
+                <div class="statistics-overview-grid">
+
+
+                    <div class="statistic-card">
+
+                        <div class="statistic-icon red">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
+
+                        <span>Jogos disputados</span>
+
+                        <strong id="stat-games">0</strong>
+
+                    </div>
+
+
+                    <div class="statistic-card">
+
+                        <div class="statistic-icon green">
+                            <i data-lucide="goal"></i>
+                        </div>
+
+                        <span>Gols marcados</span>
+
+                        <strong id="stat-goals-scored">0</strong>
+
+                    </div>
+
+
+                    <div class="statistic-card">
+
+                        <div class="statistic-icon dark">
+                            <i data-lucide="shield"></i>
+                        </div>
+
+                        <span>Gols sofridos</span>
+
+                        <strong id="stat-goals-conceded">0</strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DESTAQUES -->
+
+                <div class="section-heading">
+                    <h3>🌟 Destaques da temporada</h3>
+                </div>
+
+
+                <div class="leaders-grid">
+
+
+                    <div class="leader-card goals-leader">
+
+                        <div class="leader-card-icon">⚽</div>
+
+                        <span>ARTILHEIRO DA TEMPORADA</span>
+
+                        <h3 id="top-scorer-name">
+                            A definir
+                        </h3>
+
+                        <strong id="top-scorer-goals">
+                            0 gols
+                        </strong>
+
+                    </div>
+
+
+                    <div class="leader-card assists-leader">
+
+                        <div class="leader-card-icon">🎯</div>
+
+                        <span>LÍDER DE ASSISTÊNCIAS</span>
+
+                        <h3 id="top-assister-name">
+                            A definir
+                        </h3>
+
+                        <strong id="top-assister-count">
+                            0 assistências
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DESEMPENHO INDIVIDUAL -->
+
+                <div class="section-heading statistics-table-heading">
+
+                    <div>
+                        <span class="section-overline">ESTATÍSTICAS INDIVIDUAIS</span>
+                        <h3>📋 Desempenho dos Jogadores</h3>
+                    </div>
+
+                    <span class="section-description"
+                        id="statistics-season-label">
+                        Temporada atual
+                    </span>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>JOGADOR</th>
+                                <th>POSIÇÃO</th>
+                                <th>JOGOS</th>
+                                <th>GOLS</th>
+                                <th>ASSIST.</th>
+                                <th>STATUS</th>
+                                <th class="admin-only">AÇÕES</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody id="individual-statistics-body">
+
+                            <tr>
+                                <td colspan="7" class="table-empty">
+                                    Nenhum dado disponível.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="statistics-information">
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Os números individuais pertencem à
+                        temporada selecionada e serão preservados
+                        no histórico quando ela for encerrada.
+                    </p>
+                </div>
+
+
+            </section>
+
+
+
+
+            <!-- ==================================
+                 04. TEMPORADAS
+            =================================== -->
+
+            <section class="page-section"
+                id="page-seasons"
+                data-page-content="seasons">
+
+
+                <div class="page-introduction">
+
+                    <div>
+                        <span class="section-overline">HISTÓRIA DO CLUBE</span>
+
+                        <h2>📅 Temporadas</h2>
+
+                        <p>
+                            Todas as temporadas e campanhas
+                            do Flamengo TPS.
+                        </p>
+                    </div>
+
+
+                    <button class="primary-button admin-only"
+                        id="advance-season-button">
+
+                        <i data-lucide="fast-forward"></i>
+
+                        Avançar temporada
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- TEMPORADA ATUAL -->
+
+                <div class="current-season-card">
+
+                    <div class="current-season-content">
+
+                        <span>TEMPORADA EM ANDAMENTO</span>
+
+                        <h2 id="seasons-current-name">--</h2>
+
+                        <p>
+                            Temporada oficial do Clube de Regatas
+                            do Flamengo.
+                        </p>
+
+                    </div>
+
+
+                    <div class="current-season-icon">
+                        <i data-lucide="calendar-days"></i>
+                    </div>
+
+                </div>
+
+
+
+                <!-- COMPETIÇÕES ATUAIS -->
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>🏆 Competições da temporada</h3>
+                    </div>
+
+
+                    <button class="secondary-button admin-only"
+                        id="add-competition-button">
+
+                        <i data-lucide="plus"></i>
+                        Adicionar competição
+
+                    </button>
+
+                </div>
+
+
+                <div class="competitions-grid"
+                    id="current-competitions">
+
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🏆</div>
+                        <h3>Nenhuma competição cadastrada</h3>
+                        <p>As competições da temporada aparecerão aqui.</p>
+                    </div>
+
+                </div>
+
+
+
+                <!-- HISTÓRICO -->
+
+                <div class="section-heading">
+                    <h3>📚 Histórico de temporadas</h3>
+                </div>
+
+
+                <div class="season-history-list"
+                    id="season-history">
+
+                    <div class="empty-state">
+
+                        <div class="empty-state-icon">📅</div>
+
+                        <h3>Nenhuma temporada finalizada</h3>
+
+                        <p>
+                            Quando uma temporada for encerrada,
+                            ela aparecerá neste histórico.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+
+            <!-- ==================================
+                 05. SALA DE TROFÉUS
+            =================================== -->
+
+            <section class="page-section"
+                id="page-trophies"
+                data-page-content="trophies">
+
+
+                <div class="page-introduction">
+
+                    <div>
+                        <span class="section-overline">GLÓRIAS RUBRO-NEGRAS</span>
+
+                        <h2>🏆 Sala de Troféus</h2>
+
+                        <p>
+                            Todas as conquistas da história
+                            do Flamengo TPS.
+                        </p>
+                    </div>
+
+
+                    <button class="primary-button admin-only"
+                        id="add-trophy-button">
+
+                        <i data-lucide="plus"></i>
+
+                        Adicionar troféu
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- TOTAL DE CONQUISTAS -->
+
+                <div class="trophies-summary">
+
+                    <div class="trophies-summary-icon">
+                        🏆
+                    </div>
+
+                    <div>
+                        <span>TOTAL DE TÍTULOS CONQUISTADOS</span>
+
+                        <strong id="trophies-total">0</strong>
+                    </div>
+
+                </div>
+
+
+
+                <!-- COLEÇÃO -->
+
+                <div class="section-heading">
+                    <h3>🥇 Coleção de conquistas</h3>
+                </div>
+
+
+                <div class="trophies-grid"
+                    id="trophies-container">
+
+                    <div class="empty-state">
+
+                        <div class="empty-state-icon">🏆</div>
+
+                        <h3>Nenhum troféu cadastrado</h3>
+
+                        <p>
+                            As conquistas do Flamengo aparecerão
+                            nesta galeria.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ==================================
+                 RODAPÉ
+            =================================== -->
+
+            <footer class="main-footer">
+
+                <div class="footer-brand">
+
+                    <img src="assets/flamengo.png"
+                        alt="Flamengo">
+
+                    <div>
+                        <strong>FLAMENGO TPS</strong>
+                        <span>Clube de Regatas do Flamengo</span>
+                    </div>
+
+                </div>
+
+
+                <p>
+                    Uma vez Flamengo, sempre Flamengo! 🔴⚫
+                </p>
+
+
+                <span class="footer-copyright">
+                    © <span id="current-year"></span>
+                    FLAMENGO TPS. TODOS OS DIREITOS RESERVADOS.
+                </span>
+
+            </footer>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     FUNDO DO MENU MOBILE
+========================================== -->
+
+<div class="mobile-menu-overlay"
+    id="mobile-menu-overlay"></div>
+
+
+
+
+<!-- ==========================================
+     MENU MOBILE
+========================================== -->
+
+<div class="mobile-menu-panel"
+    id="mobile-menu-panel">
+
+    <div class="mobile-menu-header">
+
+        <div class="mobile-menu-brand">
+
+            <img src="assets/flamengo.png"
+                alt="Flamengo">
+
+            <div>
+                <strong>FLAMENGO TPS</strong>
+                <span>MENU DE NAVEGAÇÃO</span>
+            </div>
+
+        </div>
+
+
+        <button id="close-mobile-menu"
+            class="icon-button"
+            aria-label="Fechar menu">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+    </div>
+
+
+    <div class="mobile-menu-content">
+
+        <span class="sidebar-label">MENU PRINCIPAL</span>
+
+
+        <button class="mobile-nav-item active"
+            data-page="dashboard">
+
+            <i data-lucide="layout-dashboard"></i>
+            <span>Painel Geral</span>
+
+        </button>
+
+
+        <button class="mobile-nav-item"
+            data-page="squad">
+
+            <i data-lucide="users"></i>
+            <span>Nosso Elenco</span>
+
+        </button>
+
+
+        <button class="mobile-nav-item"
+            data-page="statistics">
+
+            <i data-lucide="chart-no-axes-combined"></i>
+            <span>Estatísticas</span>
+
+        </button>
+
+
+        <button class="mobile-nav-item"
+            data-page="seasons">
+
+            <i data-lucide="calendar-days"></i>
+            <span>Temporadas</span>
+
+        </button>
+
+
+        <button class="mobile-nav-item"
+            data-page="trophies">
+
+            <i data-lucide="trophy"></i>
+            <span>Sala de Troféus</span>
+
+        </button>
+
+
+        <div class="mobile-menu-divider"></div>
+
+
+        <button class="mobile-admin-button"
+            id="mobile-admin-button">
+
+            <i data-lucide="shield-check"></i>
+            Acesso administrativo
+
+        </button>
+
+    </div>
+
+
+    <div class="mobile-menu-footer">
+        🔴⚫ UMA VEZ FLAMENGO, SEMPRE FLAMENGO!
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     MODAL DE LOGIN ADMINISTRATIVO
+========================================== -->
+
+<div class="modal-overlay"
+    id="admin-login-modal"
+    aria-hidden="true">
+
+    <div class="modal-box login-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-overline">ÁREA RESTRITA</span>
+                <h2>🔐 Administração</h2>
+            </div>
+
+
+            <button class="icon-button modal-close"
+                data-close-modal="admin-login-modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="login-brand">
+
+            <img src="assets/flamengo.png"
+                alt="Flamengo">
+
+            <h3>FLAMENGO TPS</h3>
+
+            <p>
+                Entre com suas credenciais para gerenciar
+                o clube.
+            </p>
+
+        </div>
+
+
+        <form id="admin-login-form">
+
+            <div class="form-group">
+
+                <label for="admin-username">
+                    Usuário
+                </label>
+
+                <div class="input-with-icon">
+
+                    <i data-lucide="user"></i>
+
+                    <input type="text"
+                        id="admin-username"
+                        name="username"
+                        placeholder="Digite seu usuário"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="admin-password">
+                    Senha
+                </label>
+
+                <div class="input-with-icon">
+
+                    <i data-lucide="lock"></i>
+
+                    <input type="password"
+                        id="admin-password"
+                        name="password"
+                        placeholder="Digite sua senha"
+                        autocomplete="current-password"
+                        required>
+
+                    <button type="button"
+                        class="password-toggle"
+                        id="toggle-admin-password"
+                        aria-label="Mostrar senha">
+
+                        <i data-lucide="eye"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <p class="form-error"
+                id="admin-login-error"
+                role="alert"></p>
+
+
+            <button type="submit"
+                class="primary-button full-button">
+
+                <i data-lucide="log-in"></i>
+
+                Entrar na administração
+
+            </button>
+
+        </form>
+
+
+        <div class="login-security">
+            <i data-lucide="shield-check"></i>
+            Acesso exclusivo ao administrador autorizado.
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     MODAL DE JOGADOR
+========================================== -->
+
+<div class="modal-overlay"
+    id="player-modal"
+    aria-hidden="true">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-overline">GERENCIAMENTO DO PLANTEL</span>
+                <h2 id="player-modal-title">⚽ Adicionar jogador</h2>
+            </div>
+
+
+            <button class="icon-button modal-close"
+                data-close-modal="player-modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="player-form">
+
+            <input type="hidden" id="player-id">
+
+
+            <div class="form-group">
+
+                <label for="player-name">
+                    Nome do jogador
+                </label>
+
+                <input type="text"
+                    id="player-name"
+                    placeholder="Ex: Davi"
+                    required>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="player-number">
+                        Número da camisa
+                    </label>
+
+                    <input type="number"
+                        id="player-number"
+                        min="0"
+                        max="999"
+                        placeholder="10"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="player-position">
+                        Posição
+                    </label>
+
+                    <select id="player-position" required>
+
+                        <option value="">Selecionar</option>
+                        <option value="goleiro">Goleiro</option>
+                        <option value="zagueiro">Zagueiro</option>
+                        <option value="ala">Ala</option>
+                        <option value="meio">Meio de campo</option>
+                        <option value="centroavante">Centroavante / Pivô</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="player-category">
+                    Categoria do jogador
+                </label>
+
+                <select id="player-category" required>
+
+                    <option value="professional">⚽ Profissional</option>
+                    <option value="youth">🌱 Base</option>
+
+                </select>
+
+                <small>
+                    A categoria define a qual elenco o jogador pertence.
+                </small>
+
+            </div>
+
+
+            <div class="form-divider">
+                📊 Estatísticas da temporada
+            </div>
+
+
+            <div class="form-row three-columns">
+
+                <div class="form-group">
+
+                    <label for="player-games">Jogos</label>
+
+                    <input type="number"
+                        id="player-games"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="player-goals">Gols</label>
+
+                    <input type="number"
+                        id="player-goals"
+                        min="0"
+                        value="0">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="player-assists">Assistências</label>
+
+                    <input type="number"
+                        id="player-assists"
+                        min="0"
+                        value="0">
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="player-status">
+                    Status
+                </label>
+
+                <select id="player-status">
+
+                    <option value="active">🟢 Ativo</option>
+                    <option value="inactive">🔴 Inativo</option>
+                    <option value="absent">🟡 Ausente</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                    class="secondary-button"
+                    data-close-modal="player-modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button type="submit"
+                    class="primary-button">
+
+                    <i data-lucide="save"></i>
+                    Salvar jogador
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     MODAL DE ESTATÍSTICAS COLETIVAS
+========================================== -->
+
+<div class="modal-overlay"
+    id="team-statistics-modal"
+    aria-hidden="true">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-overline">ADMINISTRAÇÃO</span>
+                <h2>📊 Estatísticas coletivas</h2>
+            </div>
+
+            <button class="icon-button modal-close"
+                data-close-modal="team-statistics-modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="team-statistics-form">
+
+            <div class="form-group">
+                <label for="team-games">Jogos disputados</label>
+                <input type="number" id="team-games" min="0" required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="team-goals-scored">Gols marcados</label>
+                <input type="number" id="team-goals-scored" min="0" required>
+            </div>
+
+
+            <div class="form-group">
+                <label for="team-goals-conceded">Gols sofridos</label>
+                <input type="number" id="team-goals-conceded" min="0" required>
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                    class="secondary-button"
+                    data-close-modal="team-statistics-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                    class="primary-button">
+                    <i data-lucide="save"></i>
+                    Salvar estatísticas
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     MODAL DE TRANSAÇÕES FINANCEIRAS
+========================================== -->
+
+<div class="modal-overlay"
+    id="finance-modal"
+    aria-hidden="true">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-overline">GESTÃO FINANCEIRA</span>
+                <h2>💶 Caixa do Flamengo</h2>
+            </div>
+
+            <button class="icon-button modal-close"
+                data-close-modal="finance-modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="finance-modal-balance">
+
+            <span>SALDO ATUAL</span>
+
+            <strong id="finance-modal-balance">€ 0,00</strong>
+
+        </div>
+
+
+        <form id="transaction-form">
+
+            <div class="form-group">
+
+                <label for="transaction-type">
+                    Tipo de movimentação
+                </label>
+
+                <select id="transaction-type" required>
+
+                    <option value="income">📈 Entrada</option>
+                    <option value="expense">📉 Saída</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="transaction-description">
+                    Descrição
+                </label>
+
+                <input type="text"
+                    id="transaction-description"
+                    placeholder="Ex: Premiação do campeonato"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="transaction-amount">
+                    Valor em euros (€)
+                </label>
+
+                <input type="number"
+                    id="transaction-amount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="0,00"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="transaction-date">
+                    Data da movimentação
+                </label>
+
+                <input type="date"
+                    id="transaction-date"
+                    required>
+
+            </div>
+
+
+            <button type="submit"
+                class="primary-button full-button">
+
+                <i data-lucide="plus-circle"></i>
+                Registrar movimentação
+
+            </button>
+
+        </form>
+
+
+        <div class="form-divider">
+            📋 Histórico financeiro
+        </div>
+
+
+        <div class="transaction-history"
+            id="transaction-history">
+
+            <div class="empty-state compact">
+                <p>Nenhuma movimentação registrada.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     MODAL DE TROFÉU
+========================================== -->
+
+<div class="modal-overlay"
+    id="trophy-modal"
+    aria-hidden="true">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-overline">GALERIA DE CONQUISTAS</span>
+                <h2>🏆 Adicionar troféu</h2>
+            </div>
+
+            <button class="icon-button modal-close"
+                data-close-modal="trophy-modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="trophy-form">
+
+            <input type="hidden" id="trophy-id">
+
+
+            <div class="form-group">
+
+                <label for="trophy-name">
+                    Nome da competição
+                </label>
+
+                <input type="text"
+                    id="trophy-name"
+                    placeholder="Ex: Campeonato Brasileiro"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="trophy-image">
+                    Imagem do troféu
+                </label>
+
+                <input type="file"
+                    id="trophy-image"
+                    accept="image/png,image/jpeg,image/webp">
+
+                <small>
+                    Selecione a imagem do troféu para visualizar
+                    antes de salvar.
+                </small>
+
+            </div>
+
+
+            <div class="trophy-preview"
+                id="trophy-preview">
+
+                <div class="trophy-preview-placeholder">
+                    <i data-lucide="image-plus"></i>
+                    <span>Pré-visualização do troféu</span>
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="trophy-quantity">
+                    Quantidade de títulos
+                </label>
+
+                <input type="number"
+                    id="trophy-quantity"
+                    min="1"
+                    value="1"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="trophy-seasons">
+                    Temporadas conquistadas
+                </label>
+
+                <input type="text"
+                    id="trophy-seasons"
+                    placeholder="Ex: S1, S3, S5, S6"
+                    required>
+
+                <small>
+                    Separe cada temporada por vírgula.
+                </small>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                    class="secondary-button"
+                    data-close-modal="trophy-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                    class="primary-button">
+
+                    <i data-lucide="save"></i>
+                    Salvar troféu
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     MODAL DE COMPETIÇÃO
+========================================== -->
+
+<div class="modal-overlay"
+    id="competition-modal"
+    aria-hidden="true">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-overline">TEMPORADA ATUAL</span>
+                <h2>🏆 Competição</h2>
+            </div>
+
+            <button class="icon-button modal-close"
+                data-close-modal="competition-modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <form id="competition-form">
+
+            <input type="hidden" id="competition-id">
+
+
+            <div class="form-group">
+
+                <label for="competition-name">
+                    Nome da competição
+                </label>
+
+                <input type="text"
+                    id="competition-name"
+                    placeholder="Ex: Libertadores"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="competition-result">
+                    Resultado / campanha
+                </label>
+
+                <select id="competition-result">
+
+                    <option value="">Selecionar resultado</option>
+                    <option value="champion">🏆 Campeão</option>
+                    <option value="runner_up">🥈 Vice-campeão</option>
+                    <option value="semifinal">Semifinal</option>
+                    <option value="quarterfinal">Quartas de final</option>
+                    <option value="round_of_16">Oitavas de final</option>
+                    <option value="group_stage">Fase de grupos</option>
+                    <option value="ongoing">Em andamento</option>
+                    <option value="other">Outro</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="competition-summary">
+                    Resumo da competição
+                </label>
+
+                <textarea id="competition-summary"
+                    rows="5"
+                    placeholder="Conte o que aconteceu durante a competição..."></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button"
+                    class="secondary-button"
+                    data-close-modal="competition-modal">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                    class="primary-button">
+
+                    <i data-lucide="save"></i>
+                    Salvar competição
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     MODAL DE DETALHES DA TEMPORADA
+========================================== -->
+
+<div class="modal-overlay"
+    id="season-details-modal"
+    aria-hidden="true">
+
+    <div class="modal-box large-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-overline">ARQUIVO HISTÓRICO</span>
+                <h2 id="season-details-title">Temporada</h2>
+            </div>
+
+            <button class="icon-button modal-close"
+                data-close-modal="season-details-modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+
+        <div id="season-details-content">
+
+            <div class="empty-state">
+                <p>Selecione uma temporada para visualizar.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     MODAL DE CONFIRMAÇÃO
+========================================== -->
+
+<div class="modal-overlay"
+    id="confirmation-modal"
+    aria-hidden="true">
+
+    <div class="modal-box confirmation-box">
+
+        <div class="confirmation-icon">
+            ⚠️
+        </div>
+
+        <h2 id="confirmation-title">
+            Confirmar ação
+        </h2>
+
+        <p id="confirmation-message">
+            Deseja realmente continuar?
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button type="button"
+                class="secondary-button"
+                id="cancel-confirmation">
+
+                Cancelar
+
+            </button>
+
+
+            <button type="button"
+                class="danger-button"
+                id="confirm-action">
+
+                Confirmar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ==========================================
+     NOTIFICAÇÕES
+========================================== -->
+
+<div class="toast-container"
+    id="toast-container"
+    aria-live="polite"
+    aria-atomic="false">
+</div>
+
+
+
+
+<!-- ==========================================
+     SCRIPTS
+========================================== -->
+
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/squad.js"></script>
+<script src="js/statistics.js"></script>
+<script src="js/seasons.js"></script>
+<script src="js/trophies.js"></script>
+<script src="js/finance.js"></script>
+<script src="js/app.js"></script>
+
+
+</body>
+</html>
